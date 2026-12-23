@@ -253,7 +253,10 @@ def main():
     previous = state.get("status", "ok")
     notice = None
     if status == "login" and previous != "login":
-        notice = "⚠️ ポータルのログインが切れました。PC で `python login.py` を実行して、ログインし直してください。"
+        notice = (
+            "⚠️ ポータルのログインが切れました。PC で次のファイルをダブルクリックして、ログインし直してください。\n"
+            f"```\n{BASE / 'login.bat'}\n```"
+        )
     elif status == "error" and previous == "ok" and fail_count >= ERROR_NOTIFY_AFTER:
         notice = "⚠️ 学部生ページを読み取れない状態が続いています。ページの作りが変わった可能性があります。詳しくは `error.log` を見てください。"
     elif status == "ok" and previous != "ok":

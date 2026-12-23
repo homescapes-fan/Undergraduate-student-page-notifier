@@ -18,7 +18,7 @@ RITSUMEIKAN STUDENT PORTAL の学部生ページが更新されると、Discord 
 | 状況 | 通知 |
 | --- | --- |
 | 資料が追加・更新・削除された | 変化のあったカテゴリと資料（リンク付き） |
-| ログインが切れた | 「`python login.py` でログインし直してください」 |
+| ログインが切れた | 「`login.bat` をダブルクリックして、ログインし直してください」 |
 | 読み取れない状態が 2 回続いた | 「ページの作りが変わった可能性があります」 |
 | 上の 2 つから元に戻った | 「再び読み取れるようになりました」 |
 
@@ -62,12 +62,9 @@ URL を知っている人は誰でも投稿できるので、公開しないこ�
 
 ### ログイン
 
-```bash
-python login.py
-```
-
-1. 開いたブラウザで、パスワード → Authenticator の 2 桁 → 「サインインの状態を維持しますか？」で**はい**
-2. ポータルが表示されたら、ターミナルで Enter
+1. `login.bat` をダブルクリックする
+2. 開いたブラウザで、パスワード → Authenticator の 2 桁 → 「サインインの状態を維持しますか？」で**はい**
+3. 学部生ページが表示されると、自動で保存して閉じる
 
 「サインインの状態を維持」の Cookie（`ESTSAUTHPERSISTENT`）があるときだけ `auth.json` に保存する。**`auth.json` はログイン状態そのものなので、絶対に公開しないこと。**
 
@@ -76,13 +73,13 @@ python login.py
 ### 手動
 
 ```bash
-python check.py --dry-run
+.venv/Scripts/python.exe check.py --dry-run
 ```
 
 通知も保存もせず、Discord に送る予定の内容を表示するだけ。動作確認に使う。
 
 ```bash
-python check.py
+.venv/Scripts/python.exe check.py
 ```
 
 自動実行と同じ処理（通知と保存あり）。
@@ -107,7 +104,7 @@ python check.py
 
 ### 「ログインが切れました」が届いたとき
 
-`python login.py` でログインし直す。次の自動実行から元に戻る。
+`login.bat` をダブルクリックしてログインし直す。次の自動実行から元に戻る。
 
 ### 「読み取れない状態が続いています」が届いたとき
 
@@ -118,6 +115,7 @@ python check.py
 | ファイル | 役割 |
 | --- | --- |
 | `check.py` | 本体。定期実行される |
+| `login.bat` | ダブルクリックで `login.py` を動かす |
 | `login.py` | 手動ログインと `auth.json` の保存 |
 | `auth.json` | ログイン状態（Git 管理外） |
 | `state.json` | 前回読み取った内容（Git 管理外） |
